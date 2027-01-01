@@ -7,9 +7,9 @@
 
 import Foundation
 
-/// A protocol that defines the configuration and structure of an Raptor website.
+/// A protocol that defines the configuration and structure of a Raptor website.
 ///
-/// The `Site` protocol is the core configuration point for your Raptor website. It defines
+/// The `RenderableSite` protocol is the core configuration point for your Raptor website. It defines
 /// everything from basic metadata like the site's name and author, to the layout structure,
 /// theming, and content organization.
 ///
@@ -18,7 +18,7 @@ import Foundation
 /// which you can override as needed.
 ///
 /// ```swift
-/// struct MySite: Site {
+/// struct MySite: RenderableSite {
 ///     var name = "My Awesome Site"
 ///     var url = URL(string: "https://example.com")!
 ///     var homePage = HomeView()
@@ -30,7 +30,7 @@ import Foundation
 /// - Important: When implementing optional properties like `lightTheme` and `darkTheme`,
 ///   ensure the return type exactly matches the protocol requirement, e.g., `(any Theme)?`.
 ///   Swift's type system requires this exact match.
-public protocol Site {
+public protocol RenderableSite {
     /// The type of your homepage. Required.
     associatedtype HomePageType: Page
 
@@ -46,9 +46,6 @@ public protocol Site {
 
     /// The type that defines the base layout structure for all pages.
     associatedtype LayoutType: Layout
-
-    /// The post processor to use for each `PostPage`.
-    associatedtype PostProcessorType: PostProcessor
 
     /// A robots.txt configuration for your site. A default is provided that means
     /// all robots can index all pages.
@@ -81,12 +78,6 @@ public protocol Site {
 
     /// A version identifier used for cache-busting static assets.
     nonisolated var version: String { get }
-
-    /// The post processor to use for content in this site. Note: This
-    /// only applies to content pages rendered from the Content folder;
-    /// the standard MarkdownToHTML parser is used for `Text` and
-    /// other built-in elements regardless of the setting here.
-    var postProcessor: PostProcessorType { get }
 
     /// Controls how the RSS feed for your site should be generated. The default
     /// configuration sends back content description only for 20 items. To disable
@@ -134,6 +125,12 @@ public protocol Site {
     /// will be added automatically.
     nonisolated var syntaxHighlighterConfiguration: SyntaxHighlighterConfiguration { get }
 
+    /// Standard asset bundle for sites that load the supplied styles and scripts.
+    nonisolated var raptorAssets: Bundle? { get }
+
+    /// Optional HTML formatter. A nil formatter preserves the original markup.
+    nonisolated var htmlFormatter: (@Sendable (String) throws -> String)? { get }
+
     /// Controls whether HTML output should be formatted with proper indentation.
     ///
     /// - Important: If your site has code blocks containing angle brackets (`<`...`>`),
@@ -154,7 +151,7 @@ public protocol Site {
     mutating func prepare() async throws
 }
 
-public extension Site {
+public extension RenderableSite {
     /// No default author.
     nonisolated var author: String { "" }
 
@@ -176,14 +173,14 @@ public extension Site {
     /// Uses the default light theme.
     nonisolated var themes: [any Theme] { [.default] }
 
-    /// Formats HTML output with proper indentation by default.
+    nonisolated var raptorAssets: Bundle? { nil }
+    nonisolated var htmlFormatter: (@Sendable (String) throws -> String)? { nil }
+
+    /// Use the configured formatter when one is available.
     nonisolated var prettifyHTML: Bool { true }
 
     /// No syntax highlighters by default.
     nonisolated var syntaxHighlighterConfiguration: SyntaxHighlighterConfiguration { .automatic }
-
-    /// Use the standard `MarkdownToHTML` processor by default.
-    var postProcessor: MarkdownToHTML { .init() }
 
     /// A default feed configuration allows 20 items of content, showing just
     /// their descriptions.
@@ -215,33 +212,6 @@ public extension Site {
 
     /// Defaults to handling only `PageNotFoundError`.
     nonisolated var handledErrors: [any HTTPError] { [PageNotFoundError()] }
-
-    /// Performs the entire publishing flow from a file in user space, e.g. main.swift
-    /// or Site.swift.
-    /// - Parameters:
-    ///   - file: The path of the file that triggered the build. This is used to
-    ///   locate the base directory for their project, so we can find
-    ///   key folders.
-    ///   - buildDirectoryPath: This path will generate the necessary
-    ///   artifacts for the web page. Please modify as needed.
-    ///   The default is "Build".
-    mutating func publish(
-        from file: StaticString = #filePath,
-        buildDirectoryPath: String = "Build"
-    ) async throws {
-        let context = try await preparePublishingContext(
-            from: file,
-            buildDirectoryPath: buildDirectoryPath)
-
-        var publisher = try SitePublisher(
-            for: self,
-            with: context.content,
-            buildContext: context.buildContext,
-            rootDirectory: context.rootDirectory,
-            buildDirectory: context.buildDirectory)
-
-        try await publisher.publish()
-    }
 
     /// The default implementation does nothing.
     mutating func prepare() async throws {}

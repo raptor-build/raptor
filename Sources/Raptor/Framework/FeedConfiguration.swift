@@ -20,13 +20,13 @@ public struct FeedConfiguration: Sendable {
     /// appearance in feed readers.
     public struct FeedImage: Sendable {
         /// The URL to your feed image.
-        var url: String
+        package var url: String
 
         /// The width of the feed image. Must be 144 points or lower.
-        var width: Int
+        package var width: Int
 
         /// The height of the feed image. Must be 400 points of lower.
-        var height: Int
+        package var height: Int
 
         /// Creates a new `FeedImage` from the configuration options provided.
         /// - Parameters:
@@ -45,17 +45,17 @@ public struct FeedConfiguration: Sendable {
     }
 
     /// How much content should be provided in this feed.
-    var mode: ContentMode
+    package var mode: ContentMode
 
     /// How many items of content should be returned.
-    var contentCount: Int
+    package var contentCount: Int
 
     /// The path to where the generated rss xml file for the feed endpoint should be.
-    var path: String
+    package var path: String
 
     /// An optional image used to customize your feed's appearance in
     /// feed readers.
-    var image: FeedImage?
+    package var image: FeedImage?
 
     /// A safe default feed configuration: 20 items, description only, path at /feed.rss.
     static let `default` = FeedConfiguration(mode: .descriptionOnly, contentCount: 20, path: "/feed.rss")

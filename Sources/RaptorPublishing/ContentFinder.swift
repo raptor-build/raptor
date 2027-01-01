@@ -5,6 +5,7 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
 import Foundation
 
 /// Recurse content root, resolving symbolic links and selecting files by suffix.

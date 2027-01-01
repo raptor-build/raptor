@@ -7,7 +7,7 @@
 
 import Foundation
 import Testing
-@testable import Raptor
+@testable import RaptorCore
 
 /// Tests for the `ImageFitModifier` modifier.
 @Suite("ImageFitModifier Tests")

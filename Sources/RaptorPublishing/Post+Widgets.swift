@@ -5,6 +5,8 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
+
 extension Post {
     /// A temporarily extracted post token that should not be processed.
     struct EscapedToken {
@@ -28,11 +30,13 @@ extension Post {
     /// - Parameters:
     ///   - widgets: The collection of registered post widgets.
     ///   - markdown: The raw Markdown source to preprocess.
+    ///   - processor: The processor that will parse this post.
     /// - Returns: A new Markdown string with resolved widget tokens replaced
     ///   by rendered HTML.
     func injectPostWidgets(
         from widgets: [any PostWidget],
-        into markdown: String
+        into markdown: String,
+        processor: any PostProcessor
     ) -> String {
         let regex = /@\{(?!code\b|text\b)([A-Za-z_][A-Za-z0-9_]*)(?::([^}]+))?\}/
         var result = markdown
@@ -46,7 +50,7 @@ extension Post {
             }
 
             if let widget = resolveWidget(from: widgets, named: widgetName) {
-                let widgetHTML = renderWidgetHTML(widget)
+                let widgetHTML = renderWidgetHTML(widget, processor: processor)
                 result.replaceSubrange(match.range, with: widgetHTML)
 
                 BuildContext.setWidgetContent(nil)
@@ -66,11 +70,10 @@ extension Post {
     /// - Parameter widget: The post widget to render.
     /// - Returns: The rendered HTML string, escaped if required by the
     ///   widget’s markup representation.
-    private func renderWidgetHTML(_ widget: any PostWidget) -> String {
+    private func renderWidgetHTML(_ widget: any PostWidget, processor: any PostProcessor) -> String {
         var html = widget.render().string
 
-        if BuildContext.current.widgetIsRawHTML,
-           let processor = RenderingContext.current?.site.postProcessor {
+        if BuildContext.current.widgetIsRawHTML {
             html = processor.delimitRawMarkup(html)
         }
 

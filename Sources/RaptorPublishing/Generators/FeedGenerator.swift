@@ -5,6 +5,7 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
 import Foundation
 
 struct FeedGenerator: Sendable {
@@ -109,7 +110,7 @@ struct FeedGenerator: Sendable {
         <link>\(site.url.absoluteString)</link>\
         <atom:link href="\(feedURL)" rel="self" type="application/rss+xml" />\
         <language>\(locale.asRFC5646)</language>\
-        <generator>\(Raptor.version)</generator>
+        <generator>\(RaptorCore.version)</generator>
         """
     }
 }

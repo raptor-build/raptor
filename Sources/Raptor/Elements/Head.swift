@@ -148,7 +148,7 @@ struct Head {
             Resource(href: faviconURL, rel: .icon)
         }
 
-        iconCSS
+        if siteContext.raptorAssets != nil { iconCSS }
     }
 
     /// Overridable document metadata that establishes identity and canonical context.
@@ -245,10 +245,14 @@ struct Head {
 
         if includesStandardHeaders {
             allHeadElements.append(contentsOf: fontPreloads)
-            allHeadElements.append(contentsOf: systemAssets)
+            if siteContext.raptorAssets != nil {
+                allHeadElements.append(contentsOf: systemAssets)
+            }
         }
 
-        allHeadElements.append(contentsOf: scripts)
+        if siteContext.raptorAssets != nil {
+            allHeadElements.append(contentsOf: scripts)
+        }
         allHeadElements.append(contentsOf: extras)
 
         var output: [String] = []
@@ -278,8 +282,8 @@ struct Head {
 
     /// Applies the site's color scheme immediately to avoid visual flashing.
     private var colorSchemingScript: Script? {
-        guard let url = Bundle.module.url(
-            forResource: "Resources/js/raptor-color-scheming",
+        guard let url = siteContext.raptorAssets?.url(
+            forResource: "RaptorAssets/js/raptor-color-scheming",
             withExtension: "js"
         ),
             let contents = try? String(contentsOf: url, encoding: .utf8)

@@ -105,7 +105,7 @@ public extension Locale {
 
 extension Locale {
     /// Returns whether this locale is the default locale of the current site.
-    func isDefault(for site: SiteContext) -> Bool {
+    package func isDefault(for site: SiteContext) -> Bool {
         guard let defaultLocale = site.locales.first else { return false }
         return self.asRFC5646.lowercased() == defaultLocale.asRFC5646.lowercased()
     }

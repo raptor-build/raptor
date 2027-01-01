@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 import Testing
 
-@testable import Raptor
+@testable import RaptorCore
 
 /// Tests for the `Button` element.
 @Suite("Button Tests")

@@ -6,7 +6,7 @@
 //
 
 import Testing
-@testable import Raptor
+@testable import RaptorCore
 
 /// Tests for the `SubscribeForm` element.
 @Suite("Subscribe Form Tests")

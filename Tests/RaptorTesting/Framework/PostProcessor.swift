@@ -8,7 +8,8 @@
 import Foundation
 import Testing
 
-@testable import Raptor
+import Raptor
+@testable import RaptorCore
 
 /// Tests for `PostProcessor`.
 @Suite("PostProcessor Tests")

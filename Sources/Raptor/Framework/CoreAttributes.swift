@@ -11,6 +11,8 @@ import OrderedCollections
 /// A handful of attributes that all HTML types must support, either for
 /// rendering or for publishing purposes.
 public struct CoreAttributes: Equatable, Hashable, Sendable, CustomStringConvertible {
+    package static var empty: Self { Self() }
+
     /// A unique identifier. Can be empty.
     var id = ""
 
@@ -136,7 +138,7 @@ public struct CoreAttributes: Equatable, Hashable, Sendable, CustomStringConvert
 
     /// Appends multiple CSS classes.
     /// - Parameter classes: The CSS classes to append.
-    mutating func append(classes: String?...) {
+    package mutating func append(classes: String?...) {
         let classes = classes.compactMap(\.self)
         self.classes.formUnion(classes)
     }
@@ -189,7 +191,7 @@ public struct CoreAttributes: Equatable, Hashable, Sendable, CustomStringConvert
 
     /// Appends multiple extra inline CSS styles.
     /// - Parameter classes: The inline CSS styles to append.
-    mutating func append(styles: Property...) {
+    package mutating func append(styles: Property...) {
         let styles = styles.filter { !$0.value.isEmpty }
         self.styles.formUnion(styles)
     }

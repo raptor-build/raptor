@@ -5,7 +5,7 @@
 // See LICENSE for license information.
 //
 
-@testable import Raptor
+@testable import RaptorCore
 import Testing
 
 @Suite("Disclosure Tests")

@@ -5,7 +5,7 @@
 //  See LICENSE for license information.
 //
 
-@testable import Raptor
+@testable import RaptorCore
 import Testing
 
 /// Tests for the element's `Attributes`.

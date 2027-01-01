@@ -306,7 +306,7 @@ package extension RenderingContext {
 package extension RenderingContext {
     /// Renders all page types (home, static pages, posts, categories, error, search)
     /// and merges all BuildContext contributions.
-    func render(_ site: some Site) -> (pages: [RenderedPage], buildContext: BuildContext) {
+    func render(_ site: some RenderableSite) -> (pages: [RenderedPage], buildContext: BuildContext) {
         // swiftlint:disable:previous function_body_length
         var pages: [RenderedPage] = []
         var build = BuildContext()

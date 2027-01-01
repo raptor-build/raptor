@@ -5,16 +5,15 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
 import Foundation
-import OrderedCollections
-import SwiftSoup
 
 /// Site publishers manage the entire flow of publishing, through all
 /// elements. This allows any part of the site to reference content, add
 /// build warnings, and more.
 struct SitePublisher {
     /// The site that is currently being built.
-    var site: any Site
+    var site: any PublishingSite
 
     /// All the Markdown content this user has inside their Posts folder.
     var allPosts: [Post]
@@ -36,7 +35,7 @@ struct SitePublisher {
     ///   - buildDirectoryPath: The path where the artifacts are generated.
     ///   The default is "Build".
     init(
-        for site: any Site,
+        for site: any PublishingSite,
         with content: [Post],
         buildContext: BuildContext,
         rootDirectory: URL,

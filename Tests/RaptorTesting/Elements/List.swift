@@ -6,7 +6,7 @@
 //
 
 import Foundation
-@testable import Raptor
+@testable import RaptorCore
 import Testing
 
 @Suite("List Rendering & Behavior")

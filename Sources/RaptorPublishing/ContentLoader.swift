@@ -5,6 +5,8 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
+
 package struct ContentLoader {
     /// Loads Markdown into HTML components and tracks required syntax highlighters.
     var processor: PostProcessor

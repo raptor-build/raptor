@@ -27,6 +27,38 @@ To get started, visit: https://raptor.build/getting-started.
 
 ---
 
+## Choosing products
+
+Existing sites can keep using `import Raptor` and conforming to `Site`. This entry point includes the full publishing stack. Hosts that only render pages can select smaller products directly.
+
+| Product | Use it for |
+| --- | --- |
+| `RaptorCore` | HTML components, layouts and `RenderableSite` with host-managed assets |
+| `RaptorMarkdown` | Core plus `Text(markdown:)` and `MarkdownToHTML` |
+| `RaptorFormatting` | Standalone HTML formatting with `HTMLFormatter.prettyPrint(_:)` and SwiftSoup |
+| `RaptorResources` | Bundled assets and theme CSS generation for a rendering host |
+| `RaptorPublishing` | All of the above plus `PublishingSite`, content discovery and static output |
+
+For example, add these dependencies to a SwiftPM target for a host with Markdown and custom routes.
+
+```swift
+dependencies: [
+    .product(name: "RaptorCore", package: "raptor"),
+    .product(name: "RaptorMarkdown", package: "raptor")
+]
+```
+
+```swift
+import RaptorCore
+import RaptorMarkdown
+
+let heading = Text(markdown: "**Welcome**")
+```
+
+To opt into the standard assets, add and import `RaptorResources`. Set the site's `raptorAssets` to `RaptorAssets.bundle` and generate theme CSS with `await RaptorAssets.themeCSS(for: site)`. The host must serve the styles and scripts referenced by its pages. To enable pretty printing, add and import `RaptorFormatting` and supply `HTMLFormatter.prettyPrint` as the site's `htmlFormatter`. A `PublishingSite` supplies both defaults.
+
+SwiftPM may resolve dependencies for other products. To inspect the minimal build, use `swift build --target RaptorCore` from a clean package. A full package test run builds optional products too.
+
 ## Core Capabilities
 
 - Websites authored **entirely in Swift**—no HTML, CSS, or JS required

@@ -9,19 +9,19 @@
 /// title, description, and optional tags and date.
 package struct SearchMetadata: Sendable {
     /// A unique identifier for the document.
-    var id: String
+    package var id: String
 
     /// The document's title.
-    var title: String
+    package var title: String
 
     /// A brief description of the document's contents.
-    var description: String
+    package var description: String
 
     /// Tags that categorize the document.
-    var tags: [String]?
+    package var tags: [String]?
 
     /// When the document was created or last modified.
-    var date: Date?
+    package var date: Date?
 
     package init(id: String, title: String, description: String, tags: [String]? = nil, date: Date? = nil) {
         self.id = id

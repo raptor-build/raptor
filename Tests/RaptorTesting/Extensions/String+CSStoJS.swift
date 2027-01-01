@@ -8,7 +8,7 @@
 import Foundation
 import Testing
 
-@testable import Raptor
+@testable import RaptorCore
 
 /// Tests for the `String-CSStoJS` extension.
 @Suite("String+CSStoJS Tests")

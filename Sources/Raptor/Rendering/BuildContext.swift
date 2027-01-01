@@ -43,7 +43,7 @@ package struct BuildContext: Sendable {
     @TaskLocal private static var currentStore: BuildContextStore?
 
     /// Returns the active build context, or an empty one if none is active.
-    static var current: BuildContext {
+    package static var current: BuildContext {
         get { currentStore?.value ?? .init() }
         set { currentStore?.value = newValue }
     }
@@ -79,7 +79,7 @@ package struct BuildContext: Sendable {
     var listRowContexts: OrderedDictionary<String, ListRowContext> = [:]
 
     /// Whether a fixed navigation bar adds padding to `<body>`.
-    var navigationReservesSpace: Bool = false
+    package var navigationReservesSpace: Bool = false
 
     /// The background color of the page being rendered.
     var pageBackground: PageBackground?
@@ -88,13 +88,13 @@ package struct BuildContext: Sendable {
     package var fonts: OrderedSet<Font> = []
 
     /// Whether the page being rendered uses a segmented control.
-    var includesSegmentedControl = false
+    package var includesSegmentedControl = false
 
     /// Injectable plain text from the current widget being rendered.
     var widgetContent: String?
 
     /// Whether the current widget being rendered
-    var widgetIsRawHTML = false
+    package var widgetIsRawHTML = false
 
     package init() {}
 
@@ -198,7 +198,7 @@ extension BuildContext {
     }
 
     /// Sets content for injection into the current widget being rendered.
-    static func setWidgetContent(_ content: String?) {
+    package static func setWidgetContent(_ content: String?) {
         withMutableContext { $0.widgetContent = content }
     }
 
@@ -221,7 +221,7 @@ extension BuildContext {
     }
 
     /// Registers a required font family.
-    static func register(_ font: Font) {
+    package static func register(_ font: Font) {
         withMutableContext { $0.fonts.append(font) }
     }
 
@@ -251,12 +251,12 @@ extension BuildContext {
     }
 
     /// Records a non-fatal rendering warning.
-    static func logWarning(_ message: String) {
+    package static func logWarning(_ message: String) {
         withMutableContext { $0.warnings.append(message) }
     }
 
     /// Records a rendering error.
-    static func logError(_ error: BuildError) {
+    package static func logError(_ error: BuildError) {
         withMutableContext { $0.errors.append(error) }
     }
 

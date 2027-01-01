@@ -6,7 +6,7 @@
 //
 
 import Testing
-@testable import Raptor
+@testable import RaptorCore
 
 @Suite("ButtonStyle Tests")
 struct ButtonStyleTests {

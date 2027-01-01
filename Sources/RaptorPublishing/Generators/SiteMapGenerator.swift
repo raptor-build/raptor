@@ -5,6 +5,7 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
 import Foundation
 
 /// Generates `sitemap.xml` files for a site, including localized versions and a sitemap index when applicable.

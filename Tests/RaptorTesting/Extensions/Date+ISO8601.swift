@@ -8,7 +8,7 @@
 import Foundation
 import Testing
 
-@testable import Raptor
+@testable import RaptorCore
 
 /// Tests for the `Date-ISO8601` extension.
 @Suite("Date-ISO8601 Tests")

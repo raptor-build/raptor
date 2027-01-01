@@ -112,7 +112,7 @@ package struct RenderingContext: Sendable {
     }
 
     /// Uses the site's default layout when `.layout` is DefaultLayout.
-    package func resolvedLayout(for layout: any Layout, in site: any Site) -> any Layout {
+    package func resolvedLayout(for layout: any Layout, in site: any RenderableSite) -> any Layout {
         type(of: layout) == DefaultLayout.self ? site.layout : layout
     }
 
