@@ -17,7 +17,7 @@ struct AttributesTest {
     func classes_areOrdered(tag: String) {
         let element = Tag(tag) {}.class("foo", "bar", "baz", "qux")
         let output = element.markupString()
-        let expected = "<\(tag) class=\"foo bar baz qux\"></\(tag)>"
+        let expected = "<\(tag) class=\"foo bar baz qux\">\(expectedEndTag(for: tag))"
         #expect(output == expected)
     }
 
@@ -30,7 +30,7 @@ struct AttributesTest {
             .customAttribute(name: "bar", value: "bar")
 
         let output = element.markupString()
-        #expect(output == "<\(tag) qux=\"qux\" baz=\"baz\" foo=\"foo\" bar=\"bar\"></\(tag)>")
+        #expect(output == "<\(tag) qux=\"qux\" baz=\"baz\" foo=\"foo\" bar=\"bar\">\(expectedEndTag(for: tag))")
     }
 
     @Test("Events are ordered", arguments: tags)
@@ -42,7 +42,7 @@ struct AttributesTest {
         let output = element.markupString()
 
         #expect(output == """
-        <\(tag) onmouseup=\"alert('bar')\" onmousedown=\"alert('baz')\"></\(tag)>
+        <\(tag) onmouseup=\"alert('bar')\" onmousedown=\"alert('baz')\">\(expectedEndTag(for: tag))
         """)
     }
 
@@ -55,7 +55,7 @@ struct AttributesTest {
                 .cursor(.pointer)
             )
         let output = element.markupString()
-        #expect(output == "<\(tag) style=\"z-index: 1; color: red; cursor: pointer\"></\(tag)>")
+        #expect(output == "<\(tag) style=\"z-index: 1; color: red; cursor: pointer\">\(expectedEndTag(for: tag))")
     }
 
     @Test("Aria attributes are ordered", arguments: tags)
@@ -66,7 +66,7 @@ struct AttributesTest {
             .aria(.setSize, "foo")
 
         let output = element.markupString()
-        #expect(output == "<\(tag) aria-atomic=\"bar\" aria-checked=\"qux\" aria-setsize=\"foo\"></\(tag)>")
+        #expect(output == "<\(tag) aria-atomic=\"bar\" aria-checked=\"qux\" aria-setsize=\"foo\">\(expectedEndTag(for: tag))")
     }
 
     @Test("Data attributes are ordered", arguments: tags)
@@ -78,7 +78,7 @@ struct AttributesTest {
             .data("bar", "baz")
 
         let output = element.markupString()
-        #expect(output == "<\(tag) data-foo=\"bar\" data-baz=\"qux\" data-qux=\"foo\" data-bar=\"baz\"></\(tag)>")
+        #expect(output == "<\(tag) data-foo=\"bar\" data-baz=\"qux\" data-qux=\"foo\" data-bar=\"baz\">\(expectedEndTag(for: tag))")
     }
 
     @Test("Boolean attributes are ordered", arguments: tags)
@@ -89,6 +89,6 @@ struct AttributesTest {
             .customAttribute(.selected)
 
         let output = element.markupString()
-        #expect(output == "<\(tag) disabled required selected></\(tag)>")
+        #expect(output == "<\(tag) disabled required selected>\(expectedEndTag(for: tag))")
     }
 }
