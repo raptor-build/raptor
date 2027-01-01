@@ -41,6 +41,16 @@ public struct Tag<Content: HTML>: HTML {
     /// Renders this element into HTML.
     /// - Returns: The HTML for this element.
     public func render() -> Markup {
+        // HTML void elements have no closing tag. Keep empty scripts and containers paired.
+        if Content.self == EmptyHTML.self {
+            switch name.lowercased() {
+            case "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+                 "source", "track", "wbr":
+                return Markup("<\(name)\(attributes)>")
+            default:
+                break
+            }
+        }
         let contentHTML = content.markupString()
         return Markup("<\(name)\(attributes)>\(contentHTML)</\(name)>")
     }

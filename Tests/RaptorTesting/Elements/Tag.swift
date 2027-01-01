@@ -13,6 +13,20 @@ import Testing
 /// Tests for the `Tag` element.
 @Suite("Tag Tests")
 struct TagTests {
+    @Test("Void head elements omit end tags and empty scripts stay paired")
+    func documentHead() {
+        #expect(Tag("meta").attribute("charset", "utf-8").markupString() == #"<meta charset="utf-8">"#)
+        #expect(Tag("link").markupString() == "<link>")
+        #expect(Tag("script").markupString() == "<script></script>")
+    }
+
+    @Test("Void elements", arguments: [
+        "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "BR"
+    ])
+    func voidElement(name: String) {
+        #expect(Tag(name).markupString() == "<\(name)>")
+    }
+
     @Test("Basic Tag", arguments: ["tag_1", "tag_2", "tag_3"])
     func basicTag(tagName: String) {
         // Given

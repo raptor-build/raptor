@@ -98,3 +98,8 @@ func withTestRenderingEnvironment<R>(
         }
     }.result
 }
+
+/// Of the tags in the attribute and event tests, only img is a void element.
+func expectedEndTag(for tag: String) -> String {
+    tag == "img" ? "" : "</\(tag)>"
+}

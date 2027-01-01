@@ -41,6 +41,6 @@ struct EventModifierTests {
         let eventOutput = eventActions.0.rawValue
         let actionOutput = eventActions.1.map { $0.compile() }.joined(separator: "; ")
 
-        #expect(output.string == "<\(tag) \(eventOutput)=\"\(actionOutput)\"></\(tag)>")
+        #expect(output.string == "<\(tag) \(eventOutput)=\"\(actionOutput)\">\(expectedEndTag(for: tag))")
     }
 }
