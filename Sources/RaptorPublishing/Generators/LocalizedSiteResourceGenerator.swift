@@ -5,6 +5,8 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
+
 package struct LocalizedSiteResourceGenerator {
     /// The site that is currently being built.
     let site: SiteContext

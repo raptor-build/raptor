@@ -15,7 +15,7 @@ public struct PostCollection: RandomAccessCollection, Sendable {
 
     /// Creates a new collection of posts.
     /// - Parameter content: The posts to wrap.
-    init(content: [Post]) {
+    package init(content: [Post]) {
         self.all = content
     }
 

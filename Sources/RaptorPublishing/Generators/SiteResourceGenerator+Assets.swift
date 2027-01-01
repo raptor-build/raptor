@@ -5,6 +5,8 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
+
 extension SiteResourceGenerator {
     /// A font parsed from a filename using the `Family-Weight[-Variant].ext` convention.
     struct ParsedFont: Sendable {

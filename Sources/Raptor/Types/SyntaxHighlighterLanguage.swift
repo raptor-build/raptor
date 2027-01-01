@@ -38,7 +38,7 @@ public enum SyntaxHighlighterLanguage: String, Sendable, Hashable, Equatable {
     case webAssembly = "wasm"
     case yaml
 
-    var dependency: SyntaxHighlighterLanguage? {
+    package var dependency: SyntaxHighlighterLanguage? {
         switch self {
         case .c: .cLike
         case .cPlusPlus: .c

@@ -5,6 +5,7 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
 import Foundation
 
 struct SyntaxHighlightGenerator {
@@ -24,12 +25,12 @@ struct SyntaxHighlightGenerator {
             }
         } while highlightersCount != highlighters.count
 
-        var filenames = highlighters.map { "Resources/js/prism/prism-\($0.rawValue.lowercased())" }
-        filenames.append("Resources/js/prism/prism-core")
+        var filenames = highlighters.map { "RaptorAssets/js/prism/prism-\($0.rawValue.lowercased())" }
+        filenames.append("RaptorAssets/js/prism/prism-core")
 
         // Add our highlighters in reverse order, so dependencies are added first
         for filename in filenames.reversed() {
-            guard let url = Bundle.module.url(forResource: filename, withExtension: "js") else {
+            guard let url = RaptorAssets.bundle.url(forResource: filename, withExtension: "js") else {
                 BuildContext.logError(.missingSyntaxHighlighter(filename))
                 continue
             }

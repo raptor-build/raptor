@@ -5,7 +5,7 @@
 // See LICENSE for license information.
 //
 
-@testable import Raptor
+@testable import RaptorCore
 
 private struct TestSubElement: HTML {
     var body: some HTML {

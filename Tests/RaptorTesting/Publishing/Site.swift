@@ -8,7 +8,8 @@
 import Foundation
 import Testing
 
-@testable import Raptor
+import Raptor
+@testable import RaptorCore
 
 /// Tests for the `Site` type.
 @Suite("Site Tests", .serialized)

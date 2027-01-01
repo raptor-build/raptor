@@ -6,7 +6,9 @@
 //
 
 import Testing
-@testable import Raptor
+import Raptor
+@testable import RaptorCore
+@testable import RaptorPublishing
 
 @Suite("SiteResourceGenerator Font Parsing Tests")
 struct SiteResourceGeneratorTests {

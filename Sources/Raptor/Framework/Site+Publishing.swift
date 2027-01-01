@@ -5,73 +5,7 @@
 // See LICENSE for license information.
 //
 
-package extension Site {
-    /// Prepares the site for rendering by loading content, resolving environments,
-    /// and executing site-level preparation.
-    ///
-    /// This method performs all shared setup required by both publishing and
-    /// development servers, including content loading, environment construction,
-    /// localization registration, and build context resolution.
-    ///
-    /// - Parameters:
-    ///   - file: The source file that initiated the build. Used to locate the site root.
-    ///   - buildDirectoryPath: The relative path where build artifacts should be written.
-    /// - Returns: A fully prepared build state ready for rendering or publishing.
-    mutating func preparePublishingContext(
-        from file: StaticString = #filePath,
-        buildDirectoryPath: String = "Build"
-    ) async throws -> PublishingContext {
-        let packageDirectory = try URL.packageDirectory(from: file)
-        let rootDirectory = packageDirectory
-        let buildDirectory = packageDirectory.appending(path: buildDirectoryPath)
-
-        let contentLoader = ContentLoader(
-            processor: postProcessor,
-            locales: locales,
-            widgets: postWidgets)
-
-        var environment = EnvironmentValues(
-            rootDirectory: rootDirectory,
-            site: self.context,
-            allContent: [])
-
-        var renderingContext = RenderingContext(
-            site: context,
-            posts: [],
-            rootDirectory: rootDirectory,
-            buildDirectory: buildDirectory,
-            environment: environment)
-
-        let (allContent, postContext) = try BuildContext.withNewContext {
-            try RenderingContext.$current.withValue(renderingContext) {
-                try contentLoader.load(from: rootDirectory)
-            }
-        }
-
-        environment.posts = PostCollection(content: allContent)
-        renderingContext.posts = allContent
-        renderingContext.environment = environment
-
-        if isMultilingual {
-            Localizer.autoRegister(from: file)
-        }
-
-        var (_, buildContext) = try await BuildContext.withNewContext {
-            try await RenderingContext.$current.withValue(renderingContext) {
-                try await prepare()
-            }
-        }
-
-        buildContext = buildContext.merging(postContext)
-        buildContext.syntaxHighlighterLanguages = OrderedSet(allContent.flatMap(\.syntaxHighlighters))
-
-        return PublishingContext(
-            content: allContent,
-            buildContext: buildContext,
-            rootDirectory: rootDirectory,
-            buildDirectory: buildDirectory)
-    }
-
+package extension RenderableSite {
     /// A resolved, immutable snapshot of this site's configuration used during rendering and publishing.
     var context: SiteContext {
         SiteContext(
@@ -91,8 +25,8 @@ package extension Site {
             colorScheme: self.colorScheme,
             highlighterThemes: Array(self.allSyntaxHighlighterThemes),
             robotsConfiguration: self.robotsConfiguration,
-            prettifyHTML: self.prettifyHTML,
-            postProcessor: self.postProcessor
+            raptorAssets: self.raptorAssets,
+            prettifyHTML: self.prettifyHTML ? self.htmlFormatter : nil
         )
     }
 
@@ -134,7 +68,7 @@ package extension Site {
     }
 }
 
-extension Site {
+extension RenderableSite {
     /// Whether the site uses more than one theme.
     var hasMultipleThemes: Bool {
         themes.count > 1

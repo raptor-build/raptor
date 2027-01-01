@@ -8,7 +8,7 @@
 import Foundation
 import Testing
 
-@testable import Raptor
+@testable import RaptorCore
 
 /// Tests for the `HoverEffect` modifier.
 @Suite("HoverEffect Tests")

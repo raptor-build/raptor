@@ -5,8 +5,6 @@
 // See LICENSE for license information.
 //
 
-import SwiftSoup
-
 /// Represents the result of rendering a single page in Raptor.
 ///
 /// `RenderedPage` contains all information needed to:
@@ -59,30 +57,21 @@ package struct RenderedPage: Sendable {
     ///   - filename: The output filename (without extension). Defaults to `"index"`.
     package init(
         html: String,
-        prettify: Bool = false,
+        prettify: (@Sendable (String) throws -> String)? = nil,
         path: URL,
         priority: Double? = nil,
         filename: String = "index",
         searchMetadata: SearchMetadata? = nil
     ) {
-        self.html = prettify ? Self.prettifyHTML(html) : html
+        do {
+            self.html = try prettify?(html) ?? html
+        } catch {
+            BuildContext.logWarning("HTML could not be prettified: \(error.localizedDescription).")
+            self.html = html
+        }
         self.path = path
         self.priority = priority
         self.filename = filename
         self.searchMetadata = searchMetadata
-    }
-
-    /// Formats HTML content with proper indentation and line breaks, returning original HTML if formatting fails.
-    private static func prettifyHTML(_ html: String) -> String {
-        do {
-            let doc = try SwiftSoup.parse(html)
-            doc.outputSettings()
-                .prettyPrint(pretty: true)
-                .indentAmount(indentAmount: 2)
-            return try doc.outerHtml()
-        } catch {
-            BuildContext.logWarning("HTML could not be prettified: \(error.localizedDescription).")
-            return html
-        }
     }
 }

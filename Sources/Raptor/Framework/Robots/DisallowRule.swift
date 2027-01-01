@@ -7,8 +7,8 @@
 
 /// A rule that disallows one specific robot from one or more paths on your site.
 public struct DisallowRule: Sendable {
-    var name: String
-    var paths: [String]
+    package var name: String
+    package var paths: [String]
 
     public init(name: String, paths: [String]) {
         self.name = name

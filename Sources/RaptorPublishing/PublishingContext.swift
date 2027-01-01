@@ -5,6 +5,8 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
+
 /// A fully prepared build state used for publishing or serving a site.
 package struct PublishingContext {
     /// All loaded posts and content.

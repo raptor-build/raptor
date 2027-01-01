@@ -7,7 +7,8 @@
 
 import Foundation
 
-@testable import Raptor
+@testable import RaptorCore
+@testable import RaptorPublishing
 
 extension ContentFinderTests {
     /// Generates markdown header and bullet list per specification.

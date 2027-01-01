@@ -8,7 +8,7 @@
 import Foundation
 import Testing
 
-@testable import Raptor
+@testable import RaptorCore
 @testable import RaptorHTML
 
 /// Tests for the `TextDecoration` modifier.

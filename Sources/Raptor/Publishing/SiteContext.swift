@@ -8,19 +8,19 @@
 /// Defines all static configuration for a site as declared by the user.
 package struct SiteContext: Sendable {
     /// The display name of the site.
-    let name: String
+    package let name: String
 
     /// A suffix automatically appended to page titles.
     let titleSuffix: String
 
     /// A short descriptive summary of the site.
-    let description: String?
+    package let description: String?
 
     /// The root URL where the site will be hosted.
-    let url: URL
+    package let url: URL
 
     /// Configuration for generating RSS/Atom feeds.
-    let feedConfiguration: FeedConfiguration?
+    package let feedConfiguration: FeedConfiguration?
 
     /// All locales supported by the site.
     package let locales: [Locale]
@@ -29,22 +29,22 @@ package struct SiteContext: Sendable {
     let version: String
 
     /// All visual themes available to the site.
-    let themes: [any Theme]
+    package let themes: [any Theme]
 
     /// The default author used for generated pages and posts.
-    let author: String
+    package let author: String
 
     /// The URL of the favicon used for the site.
     let favicon: URL?
 
     /// Indicates whether built-in search support is enabled.
-    let isSearchEnabled: Bool
+    package let isSearchEnabled: Bool
 
     /// Indicates whether the site supports multiple languages.
-    let isMultilingual: Bool
+    package let isMultilingual: Bool
 
     /// Global configuration for syntax highlighting behavior.
-    let syntaxHighlighterConfiguration: SyntaxHighlighterConfiguration
+    package let syntaxHighlighterConfiguration: SyntaxHighlighterConfiguration
 
     /// The preferred global color scheme for the site.
     let colorScheme: SiteColorScheme
@@ -53,16 +53,13 @@ package struct SiteContext: Sendable {
     let highlighterThemes: [any SyntaxHighlighterTheme]
 
     /// Configuration for generating the site's robots.txt file.
-    let robotsConfiguration: RobotsConfiguration
+    package let robotsConfiguration: RobotsConfiguration
 
-    /// Whether HTML output should be formatted with proper indentation.
-    let prettifyHTML: Bool
+    let raptorAssets: Bundle?
+    let prettifyHTML: (@Sendable (String) throws -> String)?
 
     /// The first locale in the site's locale list, used as the default.
-    var defaultLocale: Locale? {
+    package var defaultLocale: Locale? {
         locales.first
     }
-
-    /// The post processor used to parse Markdown.
-    let postProcessor: any PostProcessor
 }

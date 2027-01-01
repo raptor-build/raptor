@@ -7,7 +7,8 @@
 
 import Testing
 
-@testable import Raptor
+import Raptor
+@testable import RaptorCore
 
 /// Tests for the `Script` element.
 @Suite("Script Tests")

@@ -5,6 +5,7 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
 import Foundation
 import Markdown
 
@@ -73,8 +74,8 @@ public struct MarkdownToHTML: PostProcessor, MarkupVisitor {
     /// - Returns: A HTML <pre> element with <code> inside, marked with
     /// CSS to remember which language was used.
     public mutating func visitCodeBlock(_ codeBlock: Markdown.CodeBlock) -> String {
-        var preAttributes = CoreAttributes()
-        var codeAttributes = CoreAttributes()
+        var preAttributes = CoreAttributes.empty
+        var codeAttributes = CoreAttributes.empty
 
         if syntaxHighlighterConfiguration?.lineWrapping == .enabled {
             preAttributes.append(styles: .whiteSpace(.preWrap))

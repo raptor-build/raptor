@@ -7,7 +7,7 @@
 
 import Testing
 
-@testable import Raptor
+@testable import RaptorCore
 
 /// Tests for the `Navigation` element.
 @Suite("Navigation Tests")

@@ -141,15 +141,6 @@ public extension Text where Content == String {
         self.content = result
     }
 
-    /// Creates a new Text struct from a Markdown string.
-    /// - Parameter markdown: The Markdown text to parse.
-    init(markdown: String) {
-        var processor = MarkdownToHTML()
-        let components = processor.process(markdown)
-        self.content = components.body
-        self.isMarkdown = true
-    }
-
     /// Creates a new `Text` struct from a markup format and its processor.
     /// - Parameters:
     ///   - markdown: The Markdown text to parse.

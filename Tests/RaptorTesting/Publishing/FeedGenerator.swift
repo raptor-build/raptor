@@ -8,7 +8,9 @@
 import Foundation
 import Testing
 
-@testable import Raptor
+import Raptor
+@testable import RaptorCore
+@testable import RaptorPublishing
 
 /// Tests for the `FeedGenerator` type.
 @Suite("FeedGenerator Tests")

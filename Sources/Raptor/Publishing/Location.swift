@@ -7,8 +7,8 @@
 
 /// A location that can be written into our sitemap.
 package struct Location: Sendable, Hashable, Equatable {
-    var path: String
-    var priority: Double
+    package var path: String
+    package var priority: Double
 
     package init(path: String, priority: Double) {
         self.path = path

@@ -11,6 +11,11 @@ let package = Package(
     ],
     products: [
         .library(name: "Raptor", targets: ["Raptor"]),
+        .library(name: "RaptorCore", targets: ["RaptorCore"]),
+        .library(name: "RaptorMarkdown", targets: ["RaptorMarkdown"]),
+        .library(name: "RaptorFormatting", targets: ["RaptorFormatting"]),
+        .library(name: "RaptorResources", targets: ["RaptorResources"]),
+        .library(name: "RaptorPublishing", targets: ["RaptorPublishing"]),
         .library(name: "RaptorHTML", targets: ["RaptorHTML"]),
         .library(name: "RaptorVapor", targets: ["RaptorVapor"]),
         .executable(name: "RaptorCLI", targets: ["RaptorCLI"])
@@ -25,16 +30,32 @@ let package = Package(
     targets: [
         .target(name: "RaptorHTML"),
         .target(
-            name: "Raptor",
+            name: "RaptorCore",
             dependencies: [
-                .byName(name: "RaptorHTML"),
-                .product(name: "Markdown", package: "swift-markdown"),
-                .product(name: "Collections", package: "swift-collections"),
-                .product(name: "SwiftSoup", package: "swiftsoup")
+                "RaptorHTML",
+                .product(name: "OrderedCollections", package: "swift-collections")
             ],
-            resources: [
-                .copy("Resources")
+            path: "Sources/Raptor"),
+        .target(
+            name: "RaptorMarkdown",
+            dependencies: [
+                "RaptorCore",
+                .product(name: "Markdown", package: "swift-markdown")
             ]),
+        .target(
+            name: "RaptorFormatting",
+            dependencies: [.product(name: "SwiftSoup", package: "swiftsoup")]),
+        .target(
+            name: "RaptorResources",
+            dependencies: ["RaptorCore"],
+            resources: [.copy("RaptorAssets")]),
+        .target(
+            name: "RaptorPublishing",
+            dependencies: ["RaptorCore", "RaptorMarkdown", "RaptorFormatting", "RaptorResources"]),
+        .target(
+            name: "Raptor",
+            dependencies: ["RaptorPublishing"],
+            path: "Sources/RaptorFacade"),
         .target(
             name: "RaptorVapor",
             dependencies: [
@@ -48,8 +69,11 @@ let package = Package(
                 .product(name: "ArgumentParser", package: "swift-argument-parser")
             ]),
         .testTarget(
+            name: "RaptorModulesTesting",
+            dependencies: ["Raptor", "RaptorCore", "RaptorMarkdown", "RaptorFormatting", "RaptorResources"]),
+        .testTarget(
             name: "RaptorTesting",
-            dependencies: ["Raptor", "RaptorHTML"]),
+            dependencies: ["Raptor", "RaptorCore", "RaptorHTML", "RaptorPublishing"]),
         .testTarget(
             name: "RaptorCLITesting",
             dependencies: ["RaptorCLI"])

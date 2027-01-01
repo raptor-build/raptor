@@ -8,9 +8,9 @@
 public struct PostText: HTML, @unchecked Sendable {
     public var body: Never { fatalError() }
     public var attributes = CoreAttributes()
-    var content: String
+    package var content: String
 
-    init(_ content: String = "") {
+    package init(_ content: String = "") {
         self.content = content
     }
 

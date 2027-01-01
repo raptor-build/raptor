@@ -90,7 +90,7 @@ package struct CSSGenerator: Sendable {
     /// - Parameters:
     ///   - site: The site definition providing themes and color scheme configuration.
     ///   - buildContext: The build context supplying fonts, animations, and syntax themes.
-    package init(site: any Site, buildContext: BuildContext) {
+    package init(site: any RenderableSite, buildContext: BuildContext) {
         self.themes = site.themes
         self.scheme = site.colorScheme
         self.fonts = buildContext.fonts

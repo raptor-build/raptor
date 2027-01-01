@@ -9,7 +9,7 @@ import Foundation
 
 extension URL {
     /// The URL path without percent encoding.
-    var decodedPath: String {
+    package var decodedPath: String {
         self.path(percentEncoded: false)
     }
 }

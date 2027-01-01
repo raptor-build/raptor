@@ -7,7 +7,8 @@
 import Foundation
 import Testing
 
-@testable import Raptor
+@testable import RaptorCore
+@testable import RaptorPublishing
 
 /// Tests for the `ContentFinder` type.
 @Suite("ContentFinder")

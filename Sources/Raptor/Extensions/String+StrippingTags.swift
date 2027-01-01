@@ -9,7 +9,7 @@ import Foundation
 
 extension String {
     /// Removes all HTML tags from a string, so it's safe to use as plain-text.
-    func strippingTags() -> String {
+    package func strippingTags() -> String {
         self.replacing(#/<.*?>/#, with: "")
     }
 }

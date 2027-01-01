@@ -5,6 +5,8 @@
 // See LICENSE for license information.
 //
 
+import RaptorCore
+
 struct RobotsGenerator: Sendable {
     var site: SiteContext
 
