@@ -48,6 +48,9 @@ let package = Package(
                 .product(name: "ArgumentParser", package: "swift-argument-parser")
             ]),
         .testTarget(
+            name: "RaptorVaporTesting",
+            dependencies: ["RaptorVapor"]),
+        .testTarget(
             name: "RaptorTesting",
             dependencies: ["Raptor", "RaptorHTML"]),
         .testTarget(
