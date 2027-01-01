@@ -29,7 +29,7 @@ let package = Package(
             dependencies: [
                 .byName(name: "RaptorHTML"),
                 .product(name: "Markdown", package: "swift-markdown"),
-                .product(name: "Collections", package: "swift-collections"),
+                .product(name: "OrderedCollections", package: "swift-collections"),
                 .product(name: "SwiftSoup", package: "swiftsoup")
             ],
             resources: [
@@ -44,7 +44,6 @@ let package = Package(
         .executableTarget(
             name: "RaptorCLI",
             dependencies: [
-                .byName(name: "Raptor"),
                 .product(name: "ArgumentParser", package: "swift-argument-parser")
             ]),
         .testTarget(
