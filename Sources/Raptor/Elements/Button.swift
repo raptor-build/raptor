@@ -29,6 +29,12 @@ public struct Button<Label: InlineContent>: InlineContent {
     /// Position of the icon relative to the content
     private var iconPlacement: ButtonIconPlacement = .leading
 
+    /// Uses a native button with no inline handler, for event delegation.
+    public init(role: ButtonRole = .automatic, @InlineContentBuilder label: () -> Label) {
+        self.role = role
+        self.label = label()
+    }
+
     /// Creates a button with no label. Used in some situations where
     /// exact actions are handled by Raptor.
     init() where Label == EmptyInlineContent {

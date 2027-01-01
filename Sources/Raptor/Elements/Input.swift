@@ -6,14 +6,26 @@
 //
 
 /// An input element for use in form controls.
-struct Input: InlineContent {
+public struct Input: InlineContent {
+    public enum Kind: String {
+        case checkbox, file, text
+    }
+
+    // TextField supplies its own attributes, including the input type.
+    init() {}
+
+    /// A native field without a form wrapper, for externally controlled inputs.
+    public init(_ kind: Kind) {
+        attributes.append(customAttributes: .init(name: "type", value: kind.rawValue))
+    }
+
     /// The content and behavior of this HTML.
-    var body: Never { fatalError() }
+    public var body: Never { fatalError() }
 
     /// The standard set of control attributes for HTML elements.
-    var attributes = CoreAttributes()
+    public var attributes = CoreAttributes()
 
-    func render() -> Markup {
+    public func render() -> Markup {
         Markup("<input\(attributes) />")
     }
 }

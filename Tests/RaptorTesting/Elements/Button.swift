@@ -15,6 +15,25 @@ import Testing
 @Suite("Button Tests")
 struct ButtonTests {
 
+    @Test("Native controls preserve attributes without inline actions")
+    func nativeControls() {
+        let output = withTestRenderingEnvironment {
+            Text {
+                Raptor.Button(label: { "Browse" }).id("browse")
+                Raptor.Input(.file).attribute("multiple").attribute("webkitdirectory")
+                Raptor.Input(.checkbox).attribute("name", "selected")
+                Raptor.Input(.text).id("rename")
+            }.markupString()
+        }
+        for expected in ["<button", "type=\"button\"", "id=\"browse\"", "Browse</button>",
+                         "type=\"file\"", "multiple", "webkitdirectory", "type=\"checkbox\"",
+                         "name=\"selected\"", "type=\"text\"", "id=\"rename\""] {
+            #expect(output.contains(expected))
+        }
+        #expect(!output.contains("onclick"))
+        #expect(!output.contains("</input>"))
+    }
+
     @Test("Button")
     func button() {
         let element = Text {
