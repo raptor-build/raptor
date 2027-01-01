@@ -279,7 +279,7 @@ struct Head {
     /// Applies the site's color scheme immediately to avoid visual flashing.
     private var colorSchemingScript: Script? {
         guard let url = Bundle.module.url(
-            forResource: "Resources/js/raptor-color-scheming",
+            forResource: "RaptorAssets/js/raptor-color-scheming",
             withExtension: "js"
         ),
             let contents = try? String(contentsOf: url, encoding: .utf8)

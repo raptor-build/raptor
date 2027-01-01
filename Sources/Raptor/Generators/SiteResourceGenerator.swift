@@ -91,10 +91,10 @@ package struct SiteResourceGenerator {
 
         // Locate the prism resource directory
         guard let prismDirectoryURL = Bundle.module.url(
-            forResource: "Resources/css/prism",
+            forResource: "RaptorAssets/css/prism",
             withExtension: nil
         ) else {
-            fatalError("Failed to locate Resources/css/prism in bundle.")
+            fatalError("Failed to locate RaptorAssets/css/prism in bundle.")
         }
 
         // Enumerate all files in the prism directory
@@ -103,7 +103,7 @@ package struct SiteResourceGenerator {
             includingPropertiesForKeys: nil,
             options: [.skipsHiddenFiles]
         ) else {
-            fatalError("Failed to read contents of Resources/css/prism.")
+            fatalError("Failed to read contents of RaptorAssets/css/prism.")
         }
 
         var combinedCSS = ""
@@ -132,7 +132,7 @@ package struct SiteResourceGenerator {
     }
 
     private func copyCoreJS() {
-        guard let jsFolder = Bundle.module.url(forResource: "Resources/js", withExtension: nil) else {
+        guard let jsFolder = Bundle.module.url(forResource: "RaptorAssets/js", withExtension: nil) else {
             fatalError(BuildError.missingSiteResource("js/raptor-core").description)
         }
 
@@ -166,7 +166,7 @@ package struct SiteResourceGenerator {
 
     private func copyUnbundledJS() {
         guard let unbundledJSFolder = Bundle.module.url(
-            forResource: "Resources/js/raptor-unbundled",
+            forResource: "RaptorAssets/js/raptor-unbundled",
             withExtension: nil
         ) else {
             fatalError(BuildError.missingSiteResource("js/raptor-unbundled").description)
@@ -199,7 +199,7 @@ package struct SiteResourceGenerator {
 
     private func copyCoreCSS() {
         guard let cssFolder = Bundle.module.url(
-            forResource: "Resources/css/raptor-core",
+            forResource: "RaptorAssets/css/raptor-core",
             withExtension: nil
         ) else {
             fatalError(BuildError.missingSiteResource("css/raptor-core").description)
@@ -252,7 +252,7 @@ package struct SiteResourceGenerator {
 
     private func copyOptionalCSS() {
         guard let cssFolder = Bundle.module.url(
-            forResource: "Resources/css",
+            forResource: "RaptorAssets/css",
             withExtension: nil
         ) else {
             fatalError(BuildError.missingSiteResource("css").description)
@@ -290,7 +290,7 @@ package struct SiteResourceGenerator {
     /// Copies one file from the Raptor resources into the final build folder.
     /// - Parameters resource: The resource to copy.
     private func copyResource(_ resource: String) {
-        guard let sourceURL = Bundle.module.url(forResource: "Resources/\(resource)", withExtension: nil) else {
+        guard let sourceURL = Bundle.module.url(forResource: "RaptorAssets/\(resource)", withExtension: nil) else {
             fatalError(BuildError.missingSiteResource(resource).description)
         }
 
@@ -311,7 +311,7 @@ package struct SiteResourceGenerator {
     /// Copies a bundled resource into a fixed output directory, ignoring its source folders.
     private func copyResource(at sourceDirectory: String, to outputDirectory: String) {
         guard let sourceURL = Bundle.module.url(
-            forResource: "Resources/\(sourceDirectory)",
+            forResource: "RaptorAssets/\(sourceDirectory)",
             withExtension: nil
         ) else {
             fatalError(BuildError.missingSiteResource(sourceDirectory).description)

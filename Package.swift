@@ -33,7 +33,8 @@ let package = Package(
                 .product(name: "SwiftSoup", package: "swiftsoup")
             ],
             resources: [
-                .copy("Resources")
+                // A top-level Resources folder prevents signing a flat iOS Simulator bundle.
+                .copy("RaptorAssets")
             ]),
         .target(
             name: "RaptorVapor",
